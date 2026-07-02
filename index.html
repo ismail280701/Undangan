@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Ahmad & Fatimah</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f5f0;
+    color:#333;
+    line-height:1.6;
+}
+
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin:20px 0;
+}
+
+.hero p{
+    font-size:1.2rem;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.box{
+    background:#d4af37;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    min-width:80px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    max-width:900px;
+    margin:auto;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:10px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <p>The Wedding Of</p>
+    <h1>Ahmad & Fatimah</h1>
+    <p>12 Desember 2026</p>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+        <br>
+        <p>
+            Dengan memohon rahmat dan ridha Allah SWT,
+            kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Mempelai</h2>
+        <br>
+        <h3>Ahmad</h3>
+        <p>Putra Bapak ... & Ibu ...</p>
+
+        <br><br>
+
+        <h3>Fatimah</h3>
+        <p>Putri Bapak ... & Ibu ...</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Menuju Hari Bahagia</h2>
+
+        <div class="countdown">
+            <div class="box">
+                <h3 id="hari">0</h3>
+                <small>Hari</small>
+            </div>
+
+            <div class="box">
+                <h3 id="jam">0</h3>
+                <small>Jam</small>
+            </div>
+
+            <div class="box">
+                <h3 id="menit">0</h3>
+                <small>Menit</small>
+            </div>
+
+            <div class="box">
+                <h3 id="detik">0</h3>
+                <small>Detik</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Akad Nikah</h2>
+        <br>
+        <p>Minggu, 12 Desember 2026</p>
+        <p>08.00 WIB</p>
+        <p>Masjid Al-Barokah</p>
+
+        <br><br>
+
+        <h2>Resepsi</h2>
+        <br>
+        <p>Minggu, 12 Desember 2026</p>
+        <p>11.00 WIB</p>
+        <p>Gedung Serbaguna</p>
+    </div>
+</section>
+
+<section>
+    <h2>Galeri</h2>
+    <br>
+    <div class="gallery">
+        <img src="https://picsum.photos/300/300?1">
+        <img src="https://picsum.photos/300/300?2">
+        <img src="https://picsum.photos/300/300?3">
+        <img src="https://picsum.photos/300/300?4">
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Lokasi</h2>
+        <br>
+        <a href="https://maps.google.com" target="_blank">
+            Buka Google Maps
+        </a>
+    </div>
+</section>
+
+<footer>
+    <h3>Terima Kasih</h3>
+    <p>Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya.</p>
+</footer>
+
+<script>
+const target = new Date("Dec 12, 2026 08:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const selisih = target - now;
+
+    document.getElementById("hari").innerHTML =
+        Math.floor(selisih/(1000*60*60*24));
+
+    document.getElementById("jam").innerHTML =
+        Math.floor((selisih%(1000*60*60*24))/(1000*60*60));
+
+    document.getElementById("menit").innerHTML =
+        Math.floor((selisih%(1000*60*60))/(1000*60));
+
+    document.getElementById("detik").innerHTML =
+        Math.floor((selisih%(1000*60))/1000);
+},1000);
+</script>
+
+</body>
+</html>
